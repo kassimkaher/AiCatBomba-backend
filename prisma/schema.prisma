@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id          String        @id @default(uuid())
+  token       String        @unique
+  displayName String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  lobbyPlayers LobbyPlayer[]
+  gamePlayers  GamePlayer[]
+}
+
+model Lobby {
+  id         String        @id @default(uuid())
+  roomCode   String        @unique
+  hostToken  String
+  status     LobbyStatus   @default(WAITING)
+  maxPlayers Int           @default(4)
+  createdAt  DateTime      @default(now())
+  players    LobbyPlayer[]
+  game       Game?
+}
+
+enum LobbyStatus {
+  WAITING
+  IN_PROGRESS
+  FINISHED
+}
+
+model LobbyPlayer {
+  id        String   @id @default(uuid())
+  lobbyId   String
+  lobby     Lobby    @relation(fields: [lobbyId], references: [id], onDelete: Cascade)
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id])
+  joinedAt  DateTime @default(now())
+
+  @@unique([lobbyId, sessionId])
+}
+
+model Game {
+  id        String       @id @default(uuid())
+  lobbyId   String       @unique
+  lobby     Lobby        @relation(fields: [lobbyId], references: [id])
+  status    GameStatus   @default(IN_PROGRESS)
+  winnerId  String?
+  startedAt DateTime     @default(now())
+  endedAt   DateTime?
+  players   GamePlayer[]
+}
+
+enum GameStatus {
+  IN_PROGRESS
+  FINISHED
+}
+
+model GamePlayer {
+  id           String    @id @default(uuid())
+  gameId       String
+  game         Game      @relation(fields: [gameId], references: [id])
+  sessionId    String
+  session      Session   @relation(fields: [sessionId], references: [id])
+  turnOrder    Int
+  isAlive      Boolean   @default(true)
+  finalRank    Int?
+  eliminatedAt DateTime?
+}

@@ -1,0 +1,146 @@
+{
+  "sessions": [
+    { "playerId": "p_001", "sessionToken": "tok_aaa111", "displayName": "Ali Hassan" },
+    { "playerId": "p_002", "sessionToken": "tok_bbb222", "displayName": "Sara Ahmed" },
+    { "playerId": "p_003", "sessionToken": "tok_ccc333", "displayName": "Omar Khalid" },
+    { "playerId": "p_004", "sessionToken": "tok_ddd444", "displayName": "Fatima Noor" },
+    { "playerId": "p_005", "sessionToken": "tok_eee555", "displayName": "Ziad Al-Amin" }
+  ],
+  "lobbies": [
+    {
+      "lobbyId": "lob_001",
+      "roomCode": "KATBMB",
+      "hostPlayerId": "p_001",
+      "status": "waiting",
+      "maxPlayers": 4,
+      "players": [
+        { "playerId": "p_001", "displayName": "Ali Hassan", "isHost": true, "isAlive": true, "isConnected": true },
+        { "playerId": "p_002", "displayName": "Sara Ahmed", "isHost": false, "isAlive": true, "isConnected": true },
+        { "playerId": "p_003", "displayName": "Omar Khalid", "isHost": false, "isAlive": true, "isConnected": true }
+      ]
+    },
+    {
+      "lobbyId": "lob_002",
+      "roomCode": "XPLODE",
+      "hostPlayerId": "p_004",
+      "status": "in_progress",
+      "maxPlayers": 5,
+      "players": [
+        { "playerId": "p_004", "displayName": "Fatima Noor", "isHost": true, "isAlive": true, "isConnected": true },
+        { "playerId": "p_005", "displayName": "Ziad Al-Amin", "isHost": false, "isAlive": false, "isConnected": true }
+      ]
+    }
+  ],
+  "cards": {
+    "exploding_kitten": {
+      "cardType": "exploding_kitten",
+      "cardName": "Exploding Kitten",
+      "description": "If you draw this card without a Defuse, you're eliminated! If you have a Defuse, you can save yourself and choose where to re-insert this card."
+    },
+    "defuse": {
+      "cardType": "defuse",
+      "cardName": "Defuse",
+      "description": "Use this to defuse an Exploding Kitten. Choose where to secretly re-insert the kitten into the deck."
+    },
+    "attack": {
+      "cardType": "attack",
+      "cardName": "Attack",
+      "description": "End your turn without drawing. The next player must take 2 turns in a row (or more if stacked)."
+    },
+    "skip": {
+      "cardType": "skip",
+      "cardName": "Skip",
+      "description": "End your turn without drawing a card."
+    },
+    "see_the_future": {
+      "cardType": "see_the_future",
+      "cardName": "See the Future",
+      "description": "Privately peek at the top 3 cards of the draw pile. Don't show them to other players."
+    },
+    "shuffle": {
+      "cardType": "shuffle",
+      "cardName": "Shuffle",
+      "description": "Shuffle the draw pile. This resets any See the Future knowledge other players might have."
+    },
+    "favor": {
+      "cardType": "favor",
+      "cardName": "Favor",
+      "description": "Force another player to give you 1 card of their choice from their hand."
+    },
+    "nope": {
+      "cardType": "nope",
+      "cardName": "Nope",
+      "description": "Stop any action card except Exploding Kittens and Defuses. Can be Noped by another Nope."
+    },
+    "cat_taco": {
+      "cardType": "cat_taco",
+      "cardName": "Taco Cat",
+      "description": "No effect alone. Combine with matching cats: pair steals a random card, 3-of-a-kind demands a named card, 5 unique cats picks from discard."
+    },
+    "cat_beard": {
+      "cardType": "cat_beard",
+      "cardName": "Beard Cat",
+      "description": "No effect alone. Use in combos with other cat cards."
+    },
+    "cat_watermelon": {
+      "cardType": "cat_watermelon",
+      "cardName": "Watermelon Cat",
+      "description": "No effect alone. Use in combos with other cat cards."
+    },
+    "cat_rainbow": {
+      "cardType": "cat_rainbow",
+      "cardName": "Rainbow Cat",
+      "description": "No effect alone. Use in combos with other cat cards."
+    },
+    "cat_potato": {
+      "cardType": "cat_potato",
+      "cardName": "Potato Cat",
+      "description": "No effect alone. Use in combos with other cat cards."
+    }
+  },
+  "sampleHands": {
+    "hand_player1": [
+      { "cardId": "c_001", "cardType": "defuse", "cardName": "Defuse", "description": "..." },
+      { "cardId": "c_002", "cardType": "attack", "cardName": "Attack", "description": "..." },
+      { "cardId": "c_003", "cardType": "skip", "cardName": "Skip", "description": "..." },
+      { "cardId": "c_004", "cardType": "cat_taco", "cardName": "Taco Cat", "description": "..." },
+      { "cardId": "c_005", "cardType": "nope", "cardName": "Nope", "description": "..." }
+    ],
+    "hand_player2": [
+      { "cardId": "c_006", "cardType": "defuse", "cardName": "Defuse", "description": "..." },
+      { "cardId": "c_007", "cardType": "see_the_future", "cardName": "See the Future", "description": "..." },
+      { "cardId": "c_008", "cardType": "cat_beard", "cardName": "Beard Cat", "description": "..." },
+      { "cardId": "c_009", "cardType": "cat_beard", "cardName": "Beard Cat", "description": "..." },
+      { "cardId": "c_010", "cardType": "favor", "cardName": "Favor", "description": "..." }
+    ]
+  },
+  "sampleStateUpdate": {
+    "activePlayerId": "p_001",
+    "activePlayerName": "Ali Hassan",
+    "turnsLeft": 1,
+    "phase": "action",
+    "discardTop": {
+      "cardId": "c_011",
+      "cardType": "skip",
+      "cardName": "Skip"
+    },
+    "myHand": [
+      { "cardId": "c_001", "cardType": "defuse", "cardName": "Defuse", "description": "..." },
+      { "cardId": "c_002", "cardType": "attack", "cardName": "Attack", "description": "..." },
+      { "cardId": "c_003", "cardType": "nope", "cardName": "Nope", "description": "..." }
+    ],
+    "opponentCounts": {
+      "p_002": { "name": "Sara Ahmed", "cardCount": 5, "isAlive": true, "isConnected": true },
+      "p_003": { "name": "Omar Khalid", "cardCount": 3, "isAlive": true, "isConnected": true },
+      "p_004": { "name": "Fatima Noor", "cardCount": 0, "isAlive": false, "isConnected": true }
+    },
+    "deckCount": 18
+  },
+  "sampleActionLogs": [
+    { "message": "Sara played See the Future", "type": "play", "actorName": "Sara Ahmed", "timestamp": "2026-04-09T10:30:00Z" },
+    { "message": "Omar Noped Sara!", "type": "nope", "actorName": "Omar Khalid", "timestamp": "2026-04-09T10:30:03Z" },
+    { "message": "Sara Noped Omar's Nope!", "type": "nope", "actorName": "Sara Ahmed", "timestamp": "2026-04-09T10:30:05Z" },
+    { "message": "Ali drew a card safely.", "type": "draw", "actorName": "Ali Hassan", "timestamp": "2026-04-09T10:30:10Z" },
+    { "message": "💥 Fatima drew the Exploding Kitten!", "type": "explosion", "actorName": "Fatima Noor", "timestamp": "2026-04-09T10:31:00Z" }
+  ]
+}
